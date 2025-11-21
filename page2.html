@@ -3,30 +3,88 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>صفحه 2 — اطلاعات کاربری</title>
+<title>صفحه ۲ — ورود اطلاعات کاربری</title>
 <link rel="stylesheet" href="style.css">
+<style>
+/* دایره پروفایل بزرگ بالای صفحه */
+.profile-circle {
+  width:120px;
+  height:120px;
+  border-radius:50%;
+  background:#a5d6a7; /* سبز ملایم */
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:32px;
+  font-weight:bold;
+  color:white;
+  margin:20px auto;
+  cursor:pointer;
+  border:3px solid #4caf50;
+}
+</style>
 </head>
 <body>
-
 <div class="container">
+  <h1 class="section-title">ورود اطلاعات کاربری</h1>
 
-  <h2 class="section-title">ثبت اطلاعات کاربری</h2>
+  <!-- دایره بزرگ پروفایل -->
+  <div id="profileCircle" class="profile-circle">نام</div>
+  <input type="file" id="uploadProfile" class="hidden" accept="image/*">
 
-  <div class="profile-pic-area">
-    <img id="profileImage" src="" class="circle-pic">
-    <input type="file" id="uploadProfile" accept="image/*" hidden>
-  </div>
+  <!-- فرم نام و نام خانوادگی -->
+  <label for="firstName">نام</label>
+  <input type="text" id="firstName" placeholder="نام خود را وارد کنید">
 
-  <label>نام:</label>
-  <input id="firstName" type="text">
+  <label for="lastName">نام خانوادگی</label>
+  <input type="text" id="lastName" placeholder="نام خانوادگی خود را وارد کنید">
 
-  <label>نام خانوادگی:</label>
-  <input id="lastName" type="text">
-
-  <button onclick="saveProfile()">ذخیره و ادامه</button>
-
+  <!-- دکمه ذخیره و ادامه -->
+  <button onclick="saveProfileAndProceed()">ذخیره و ادامه</button>
 </div>
 
-<script src="script.js"></script>
+<script>
+// بارگذاری دایره پروفایل و انتخاب عکس
+const profileCircle = document.getElementById('profileCircle');
+const uploadInput = document.getElementById('uploadProfile');
+
+profileCircle.onclick = ()=> uploadInput.click();
+
+uploadInput.addEventListener('change', function(){
+  const file = this.files[0];
+  if(file){
+    const reader = new FileReader();
+    reader.onload = ()=>{
+      profileCircle.style.backgroundImage = `url(${reader.result})`;
+      profileCircle.style.backgroundSize = 'cover';
+      profileCircle.innerText = '';
+    };
+    reader.readAsDataURL(file);
+  }
+});
+
+// ذخیره و ادامه به صفحه ۳
+function saveProfileAndProceed(){
+  const fn = document.getElementById('firstName').value.trim();
+  const ln = document.getElementById('lastName').value.trim();
+  if(!fn || !ln){
+    alert('لطفاً نام و نام خانوادگی را وارد کنید');
+    return;
+  }
+
+  const profile = {
+    name: fn,
+    last: ln,
+    score: 0,
+    savedQuestions: []
+  };
+  localStorage.setItem('userName', profile.name);
+  localStorage.setItem('userLastName', profile.last);
+  localStorage.setItem('userScore', profile.score);
+  localStorage.setItem('savedQuestions', JSON.stringify(profile.savedQuestions));
+
+  window.location.href = 'page3.html';
+}
+</script>
 </body>
 </html>
