@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>صفحه 2 — اطلاعات کاربری</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <h2 class="section-title">ثبت اطلاعات کاربری</h2>
+
+  <div class="profile-pic-area">
+    <img id="profileImage" src="" class="circle-pic">
+    <input type="file" id="uploadProfile" accept="image/*" hidden>
+  </div>
+
+  <label>نام:</label>
+  <input id="firstName" type="text">
+
+  <label>نام خانوادگی:</label>
+  <input id="lastName" type="text">
+
+  <button onclick="saveProfile()">ذخیره و ادامه</button>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

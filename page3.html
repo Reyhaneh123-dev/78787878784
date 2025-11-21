@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>صفحه 3 — تعریف مجموعه‌ها</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="topProfileBtn" class="smallProfile"></div>
+
+<div class="container">
+
+  <h2 class="section-title">تعریف مجموعه</h2>
+
+  <label>عضو کدام مجموعه شناخته شده است؟</label>
+  <select id="knownSet">
+    <option value="">انتخاب...</option>
+    <option value="N">N — اعداد طبیعی</option>
+    <option value="W">W — اعداد حسابی</option>
+    <option value="Z">Z — اعداد صحیح</option>
+    <option value="Q">Q — اعداد گویا</option>
+    <option value="I">I — اعداد گنگ</option>
+    <option value="R">R — اعداد حقیقی</option>
+  </select>
+
+  <label>شرط را به صورت کلامی بنویسید:</label>
+  <input id="textCondition" type="text">
+
+  <button onclick="showMath()">نمایش نماد ریاضی</button>
+  <div id="mathResult" class="result-box"></div>
+
+  <button onclick="showMembers()">نمایش اعضا</button>
+  <div id="membersBox" class="result-box"></div>
+
+  <button onclick="showVenn()">نمایش نمودار ون</button>
+  <canvas id="vennCanvas" width="600" height="220"></canvas>
+
+  <button onclick="showAxis()">نمایش محور</button>
+  <canvas id="axisCanvas" width="700" height="160"></canvas>
+
+  <button onclick="goToPage4()">انجام عملیات ریاضی</button>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

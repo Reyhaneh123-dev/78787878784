@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>صفحه 4 — عملیات</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="topProfileBtn" class="smallProfile"></div>
+
+<div class="container">
+
+  <h2 class="section-title">انجام عملیات روی دو مجموعه</h2>
+
+  <h3>انتخاب مجموعه A</h3>
+  <select id="chooseA" onchange="selectAType()">
+    <option value="">انتخاب...</option>
+    <option value="prev">مجموعه صفحه قبل</option>
+    <option value="new">مجموعه جدید</option>
+  </select>
+
+  <div id="AInputArea"></div>
+
+  <h3>انتخاب مجموعه B</h3>
+  <select id="chooseB" onchange="selectBType()">
+    <option value="">انتخاب...</option>
+    <option value="list">نوشتن اعضا</option>
+    <option value="math">نماد ریاضی</option>
+    <option value="knownSet">مجموعه‌های شناخته شده</option>
+  </select>
+
+  <div id="BInputArea"></div>
+
+  <label>نوع عملیات:</label>
+  <select id="operationSelect">
+    <option value="union">اجتماع (∪)</option>
+    <option value="intersection">اشتراک (∩)</option>
+    <option value="difference">تفاضل (−)</option>
+    <option value="subset">زیرمجموعه بودن (⊆)</option>
+  </select>
+
+  <button onclick="showOperations()">نمایش نتیجه</button>
+
+  <div id="operationResult" class="result-box"></div>
+
+  <button onclick="goToPage5()">نظرسنجی برنامه</button>
+
+  <hr>
+
+  <h2>نمونه سؤال‌ها</h2>
+  <div id="quizBox" class="quiz-box"></div>
+
+  <div class="quiz-controls">
+    <button onclick="saveCurrentQuestion()">ذخیره</button>
+    <button onclick="nextQuestion()">سؤال بعدی</button>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

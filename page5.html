@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>صفحه 5 — نظرسنجی</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="topProfileBtn" class="smallProfile"></div>
+
+<div class="container">
+
+  <h2 class="section-title">نظرسنجی برنامه</h2>
+
+  <button onclick="toggleOpinionBox()">✏️ نوشتن نظر</button>
+
+  <textarea id="opinionBox" class="hidden" placeholder="نظر خود را بنویسید..."></textarea>
+
+  <button id="sendOpinionBtn" class="hidden" onclick="sendOpinion()">ارسال نظر</button>
+
+  <hr>
+
+  <button onclick="showOthers()">مشاهده نظر دیگران</button>
+
+  <div id="otherOpinions" class="result-box"></div>
+
+  <hr>
+
+  <p style="text-align:center; margin-top:30px;">
+    با آرزوی بهترین یادگیری برای شما ✨
+  </p>
+
+  <button onclick="exitSite()">خروج</button>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
